@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Clothography — shared admin form bits
+   Imported by AddProduct and ProductEditModal so per-size stock looks and
+   behaves identically in both places.
+   ========================================================================== */
+
+.size-stock-group {
+  margin-bottom: 20px;
+}
+
+.size-stock-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.size-stock-head .form-label {
+  margin: 0;
+}
+
+.size-stock-total {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary, #6b6b6b);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.size-stock-total strong {
+  color: var(--color-text, #1a1a1a);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.size-stock-empty {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary, #6b6b6b);
+  background: #faf8f6;
+  border: 1px dashed var(--color-border, #e8e4df);
+  border-radius: 0.5rem;
+  padding: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.size-stock-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.size-stock-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border, #e8e4df);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.size-stock-row:focus-within {
+  border-color: var(--color-text, #1a1a1a);
+}
+
+.size-stock-row.has-error {
+  border-color: var(--color-error, #c53030);
+  background: #fff5f5;
+}
+
+.size-stock-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  min-width: 30px;
+  color: var(--color-text, #1a1a1a);
+}
+
+.size-stock-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--color-border, #e8e4df);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--color-text, #1a1a1a);
+}
+
+.size-stock-input:focus {
+  outline: none;
+  border-color: var(--color-text, #1a1a1a);
+}
+
+.size-stock-unit {
+  font-size: 0.72rem;
+  color: var(--color-text-tertiary, #999999);
+  min-width: 22px;
+}
+
+@media (max-width: 560px) {
+  .size-stock-list {
+    grid-template-columns: 1fr;
+  }
+}

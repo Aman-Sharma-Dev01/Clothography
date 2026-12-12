@@ -1,0 +1,119 @@
+/* Clothography — Products tab.
+   Shared tokens/controls: ../admin-theme.css. Layout classes: ProductManagement.css.
+   This file only carries product-specific bits. */
+
+.product-management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.product-management-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.product-count {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--adm-text-secondary);
+}
+
+/* The table itself is .adm-table from admin-theme.css; this column set is
+   wide enough that it needs a horizontal scroll on smaller screens. */
+.product-table {
+  min-width: 1120px;
+}
+
+.product-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 220px;
+}
+
+.product-name-cell .name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.product-name-cell .category {
+  font-size: 0.74rem;
+  color: var(--adm-text-secondary);
+}
+
+.admin-product-image {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--adm-radius);
+  overflow: hidden;
+  background: var(--adm-surface-sunk);
+  border: 1px solid var(--adm-line);
+}
+
+.admin-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Stock column: the number is the all-sizes total, with the per-size split
+   underneath so the admin does not have to open the edit modal to see it. */
+.stock-total {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.stock-by-size {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--adm-text-secondary);
+  white-space: nowrap;
+  text-align: right;
+  cursor: help;
+}
+
+.color-chip-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.color-chip {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+.color-chip-more {
+  font-size: 0.68rem;
+  color: var(--adm-text-secondary);
+}
+
+.color-photo-warning {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--adm-danger);
+  cursor: help;
+}
+
+@media (max-width: 640px) {
+  .product-name-cell {
+    max-width: 150px;
+  }
+}

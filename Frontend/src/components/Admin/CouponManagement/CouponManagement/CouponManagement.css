@@ -1,0 +1,74 @@
+/* Clothography — Coupons tab.
+   Shared tokens/controls: ../admin-theme.css. */
+
+.coupon-management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.coupon-management-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coupon-count {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--adm-text-secondary);
+}
+
+/* The table itself is .adm-table from admin-theme.css. */
+.coupon-table {
+  min-width: 720px;
+}
+
+.coupon-code {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--adm-radius-sm);
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent-hover);
+  font-family: var(--adm-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.usage-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 96px;
+}
+
+.usage-text {
+  font-size: 0.75rem;
+  color: var(--adm-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.usage-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--adm-surface-sunk);
+  overflow: hidden;
+}
+
+.usage-progress {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--adm-accent);
+  transition: width var(--adm-transition);
+}
+
+@media (max-width: 640px) {
+  .usage-info {
+    min-width: 80px;
+  }
+}

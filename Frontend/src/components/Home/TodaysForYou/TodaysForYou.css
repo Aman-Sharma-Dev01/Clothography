@@ -1,0 +1,18 @@
+/* TodaysForYou styling - overrides FlashSale shared classes */
+.luxury-curated-section {
+  width: 100%;
+  background-color: var(--color-bg-alt);
+  padding: 60px 32px 80px;
+}
+
+.luxury-curated-section .section-heading {
+  color: var(--color-bg) !important;
+}
+
+.luxury-curated-section .section-eyebrow {
+  color: rgba(244, 239, 230, 0.8) !important;
+}
+
+.luxury-curated-section .carousel-arrow-btn {
+  color: var(--color-bg);
+}

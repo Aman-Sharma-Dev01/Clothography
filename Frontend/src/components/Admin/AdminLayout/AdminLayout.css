@@ -1,0 +1,15 @@
+/* Clothography — admin shell.
+   All visual tokens and shared components live in admin-theme.css, which
+   AdminLayout imports. Only shell-specific rules that are not generic design
+   system pieces belong in this file. */
+
+.admin-layout .admin-main {
+  position: relative;
+}
+
+/* Scroll container for wide data tables: the tables themselves keep their own
+   min-width and scroll sideways inside the card instead of stretching the
+   page and breaking the header alignment on smaller screens. */
+.admin-main {
+  overflow-x: hidden;
+}

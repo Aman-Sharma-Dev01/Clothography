@@ -1,0 +1,232 @@
+/* Clothography — Hero Banners tab.
+   Shared tokens, controls, table and modal: ../../admin-theme.css.
+   This file only carries banner-specific pieces. */
+
+.hero-management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.hero-table {
+  min-width: 760px;
+}
+
+.hero-table-thumb {
+  width: 84px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius-sm);
+  background: var(--adm-surface-sunk);
+}
+
+.hero-table-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-order-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* ---- Add / edit dialog ---- */
+
+.hero-modal {
+  max-width: 860px;
+}
+
+.hero-modal-body {
+  padding: 0;
+}
+
+.hero-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 20px;
+}
+
+.hero-form-fields,
+.hero-image-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.hero-image-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 18px;
+  border: 2px dashed var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface-alt);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.hero-image-drop:hover {
+  border-color: var(--adm-accent);
+  background: var(--adm-accent-soft);
+}
+
+.hero-image-drop svg {
+  font-size: 1.5rem;
+  color: var(--adm-text-muted);
+}
+
+.hero-image-drop-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.hero-image-drop-hint {
+  font-size: 0.75rem;
+  color: var(--adm-text-secondary);
+}
+
+.hero-image-drop.error {
+  border-color: var(--adm-danger);
+  background: var(--adm-danger-soft);
+}
+
+.hero-image-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface-sunk);
+}
+
+.hero-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-image-preview--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-style: dashed;
+  color: var(--adm-text-muted);
+  font-size: 0.82rem;
+}
+
+.hero-image-preview--empty svg {
+  font-size: 1.5rem;
+}
+
+.hero-image-preview-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(30, 27, 25, 0.75);
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.hero-image-preview-remove:hover {
+  background: var(--adm-danger);
+  border-color: var(--adm-danger);
+}
+
+/* ---- Storefront preview ---- */
+
+.hero-preview-modal {
+  max-width: 960px;
+}
+
+.hero-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-preview-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hero-preview-title {
+  margin: 0;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--adm-text);
+}
+
+.hero-preview-discount {
+  margin: 0;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--adm-accent-strong);
+}
+
+.hero-preview-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--adm-text-secondary);
+}
+
+.hero-preview-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface-sunk);
+}
+
+.hero-preview-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .hero-modal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .hero-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-preview-image {
+    order: -1;
+  }
+}

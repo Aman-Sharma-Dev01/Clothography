@@ -1,0 +1,57 @@
+/* Clothography Empty Cart */
+.luxury-empty-cart-page {
+  background-color: var(--color-bg, #FAF9F6);
+  min-height: 80vh;
+}
+
+.empty-cart-stage {
+  text-align: center;
+  padding: 80px 20px;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.empty-bag-icon-wrap {
+  font-size: 2.5rem;
+  color: var(--color-accent, #8B7355);
+  margin-bottom: 8px;
+}
+
+.empty-bag-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.empty-bag-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.empty-bag-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 36px;
+  background-color: #111111;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.empty-bag-cta:hover {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}

@@ -1,0 +1,183 @@
+/* Clothography ShopNow Page Styling */
+.luxury-shopnow-page {
+  background-color: var(--color-bg, #FAF9F6);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* Editorial Hero Banner */
+.shop-editorial-hero {
+  position: relative;
+  width: 100%;
+  height: 48vh;
+  min-height: 380px;
+  max-height: 520px;
+  overflow: hidden;
+  background-color: #111111;
+  display: flex;
+  align-items: flex-end;
+}
+
+.shop-hero-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shop-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.shop-hero-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+.shop-hero-overlay-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 40px 48px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-hero-tag {
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #e0d8cf;
+}
+
+.shop-hero-headline {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: #ffffff;
+  margin: 0;
+}
+
+.shop-hero-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 540px;
+  margin: 0;
+}
+
+.shop-hero-count {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+/* Main Wrap */
+.shopnow-main-wrap {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 40px 32px 0;
+}
+
+.shopnow-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.shopnow-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shopnow-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent, #8B7355);
+}
+
+.shopnow-h2 {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+  color: var(--color-text, #1A1A1A);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.shopnow-count-badge {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6B6B6B);
+}
+
+.shopnow-body-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.shopnow-sidebar-pane {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.shopnow-sidebar-pane::-webkit-scrollbar {
+  display: none;
+}
+
+.shopnow-grid-pane {
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .shopnow-main-wrap {
+    padding: 24px 20px 0;
+  }
+
+  .shopnow-body-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .shopnow-sidebar-pane {
+    display: none;
+  }
+
+  .shop-hero-overlay-content {
+    padding: 0 20px 32px;
+  }
+}

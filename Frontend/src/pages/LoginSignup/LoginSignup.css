@@ -1,0 +1,156 @@
+/* Clothography Luxury Login / Signup */
+.login-signup-container {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background-color: var(--color-bg, #FAF9F6);
+}
+
+.login-signup-card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border, #E8E4DF);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.login-header h2 {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--color-text, #1A1A1A);
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.login-signup-form {
+  margin-bottom: 24px;
+}
+
+.login-form-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.login-form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border, #E8E4DF);
+  background: #fbfaf8;
+  font-size: 0.88rem;
+  color: var(--color-text, #1A1A1A);
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.login-form-group input:focus {
+  border-color: #111111;
+  background: #ffffff;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #888888;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #2a2a2a;
+}
+
+.login-signup-divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+  color: #aaaaaa;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.login-signup-divider::before,
+.login-signup-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+}
+
+.login-signup-divider span {
+  padding: 0 14px;
+}
+
+.social-login {
+  margin-bottom: 24px;
+}
+
+.social-btn.google {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--color-border, #E8E4DF);
+  background: #ffffff;
+  color: var(--color-text, #1A1A1A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.social-btn.google:hover {
+  border-color: #111111;
+}
+
+.toggle-mode {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary, #6B6B6B);
+}
+
+.toggle-mode button {
+  background: transparent;
+  border: none;
+  color: var(--color-text, #1A1A1A);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 4px;
+}

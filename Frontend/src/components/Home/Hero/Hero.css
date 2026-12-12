@@ -1,0 +1,304 @@
+/* Clothography Earthy Hero */
+.hero-editorial {
+  position: relative;
+  width: 100%;
+  height: 84vh;
+  min-height: 560px;
+  max-height: 840px;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+}
+
+.hero-editorial-skeleton {
+  width: 100%;
+  height: 70vh;
+  background-color: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.editorial-shimmer {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-bg) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmerAnim 1.8s infinite;
+}
+
+@keyframes shimmerAnim {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Background Image & Scrim */
+.hero-editorial-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.02);
+  transition: transform 7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.hero-editorial-img.fade-in {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.hero-editorial-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    var(--color-bg) 0%,
+    rgba(244, 239, 230, 0.8) 20%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Container & Typography */
+.hero-editorial-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.hero-editorial-content {
+  max-width: 550px;
+  color: var(--color-text);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.55);
+}
+
+.hero-editorial-season {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+
+.hero-editorial-title {
+  font-family: var(--font-geometric);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+
+.hero-editorial-discount {
+  display: inline-block;
+  font-family: var(--font-geometric);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.hero-editorial-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin-bottom: 36px;
+  max-width: 480px;
+  font-weight: 400;
+}
+
+/* Buttons - Earthy Reference */
+.hero-editorial-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: #ffffff;
+  padding: 14px 36px;
+  font-family: var(--font-geometric);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 40px;
+  border: 1px solid var(--color-accent);
+}
+
+.hero-primary-btn:hover {
+  background: transparent;
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.hero-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-accent);
+  background: transparent;
+  border: 1px solid var(--color-border-light);
+  border-radius: 40px;
+  padding: 14px 36px;
+  font-family: var(--font-geometric);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-secondary-link:hover {
+  border-color: var(--color-accent);
+  background: rgba(138, 120, 98, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Slide Controls */
+.hero-editorial-controls {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--color-text);
+  font-family: var(--font-geometric);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 12px 24px;
+  border-radius: 40px;
+}
+
+.slide-counter {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slide-counter .current-num {
+  color: var(--color-text);
+}
+
+.slide-counter .divider {
+  color: var(--color-text-tertiary);
+}
+
+.slide-counter .total-num {
+  color: var(--color-text-secondary);
+}
+
+.slide-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slide-pill {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.slide-pill.active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.slide-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrow-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.4rem;
+  transition: all 0.2s ease;
+}
+
+.arrow-btn:hover {
+  color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-editorial {
+    height: 72vh;
+    min-height: 480px;
+  }
+
+  .hero-editorial-container {
+    padding: 0 20px 36px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .hero-editorial-title {
+    font-size: 2.3rem;
+  }
+
+  .hero-editorial-description {
+    font-size: 0.88rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-editorial-actions {
+    gap: 16px;
+  }
+
+  .hero-primary-btn {
+    padding: 12px 24px;
+    font-size: 0.74rem;
+  }
+
+  .hero-editorial-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

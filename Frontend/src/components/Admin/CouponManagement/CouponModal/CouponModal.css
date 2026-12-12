@@ -1,0 +1,28 @@
+/* Clothography — coupon dialog.
+   Shell, buttons, and fields come from ../../admin-theme.css (adm-modal-*,
+   adm-btn, adm-field, adm-input, adm-select). Only the suffixed-input pattern
+   is specific to this form. */
+
+.coupon-form .form-row:last-of-type {
+  margin-bottom: 0;
+}
+
+/* A unit ("%" / "₹") pinned inside the right edge of a numeric input. */
+.input-with-suffix {
+  position: relative;
+}
+
+.input-with-suffix .adm-input {
+  padding-right: 34px;
+}
+
+.input-suffix {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--adm-text-secondary);
+  pointer-events: none;
+}

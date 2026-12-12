@@ -1,0 +1,41 @@
+/* Clothography Luxury Cart Styling */
+.cart-container {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.cart-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 56px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.cart-items {
+  min-width: 0;
+}
+
+.cart-sidebar {
+  position: sticky;
+  top: 96px;
+}
+
+@media (max-width: 991px) {
+  .cart-container {
+    padding: 24px 20px 60px;
+  }
+
+  .cart-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .cart-sidebar {
+    position: static;
+  }
+}

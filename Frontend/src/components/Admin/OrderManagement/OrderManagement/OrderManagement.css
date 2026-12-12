@@ -1,0 +1,124 @@
+/* Clothography — Orders tab.
+   Shared tokens/controls: ../admin-theme.css. */
+
+.order-management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.order-management-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.order-count {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--adm-text-secondary);
+}
+
+/* The table itself is .adm-table from admin-theme.css. */
+.order-table {
+  min-width: 860px;
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.customer-name {
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.customer-email {
+  font-size: 0.75rem;
+  color: var(--adm-text-secondary);
+  word-break: break-all;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.order-status .status-icon {
+  font-size: 0.9rem;
+}
+
+.order-status .status-icon.placed { color: var(--adm-text-secondary); }
+.order-status .status-icon.processing { color: var(--adm-warning); }
+.order-status .status-icon.shipped { color: var(--adm-info); }
+.order-status .status-icon.delivered { color: var(--adm-success); }
+.order-status .status-icon.cancelled { color: var(--adm-danger); }
+
+.status-text {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.status-text.placed { color: var(--adm-text-secondary); }
+.status-text.processing { color: var(--adm-warning); }
+.status-text.shipped { color: var(--adm-info); }
+.status-text.delivered { color: var(--adm-success); }
+.status-text.cancelled { color: var(--adm-danger); }
+
+/* Inline status change, sitting next to the view button in the actions cell. */
+.status-select {
+  padding: 6px 8px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-radius-sm);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--adm-accent);
+  box-shadow: 0 0 0 3px var(--adm-accent-ring);
+}
+
+/* Filter panel: three labelled groups on desktop, stacked on mobile. */
+.filter-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.date-range {
+  display: flex;
+  gap: 10px;
+}
+
+.date-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.date-input-group label {
+  font-size: 0.72rem;
+  color: var(--adm-text-muted);
+}

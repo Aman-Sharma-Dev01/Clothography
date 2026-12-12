@@ -1,0 +1,556 @@
+/* Clothography — Add Product / Edit Product forms.
+   Shared tokens and controls: ../admin-theme.css.
+
+   The markup predates the admin theme and still uses Bootstrap-style names
+   (form-group, form-control, invalid-feedback, text-danger). They are defined
+   here rather than rewritten across both files so add and edit stay visually
+   identical, and they now resolve against the same taupe palette as the
+   tables instead of a mix of three greys. */
+
+.add-product {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.add-product-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.add-product-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--adm-text-secondary);
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+.success-message {
+  padding: 12px 16px;
+  border: 1px solid #cfe3d7;
+  border-radius: var(--adm-radius);
+  background: var(--adm-success-soft);
+  color: var(--adm-success);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: center;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.add-product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---- Sections ---- */
+
+.form-section {
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius-lg);
+  background: var(--adm-surface);
+  box-shadow: var(--adm-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.form-section-title {
+  margin: 0;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.form-section-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--adm-text-secondary);
+}
+
+.add-variant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  min-height: 34px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.add-variant-btn:hover {
+  border-color: var(--adm-accent);
+  background: var(--adm-surface-sunk);
+}
+
+/* ---- Rows and fields ----
+   .form-row / .form-group / .form-label come from admin-theme.css section 13
+   so this form and the edit dialog cannot drift apart. */
+
+/* Fields stacked directly inside a section (not wrapped in .form-row) still
+   need breathing room -- the old markup mixes both layouts. */
+.form-section > .form-group + .form-group,
+.form-section > .form-group + .form-row,
+.form-section > .form-row + .form-group {
+  margin-top: 16px;
+}
+
+.admin-scope .form-control,
+.admin-scope .form-group input,
+.admin-scope .form-group select,
+.admin-scope .form-group textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-family: inherit;
+  font-size: 0.87rem;
+  transition: var(--adm-transition);
+}
+
+.admin-scope .form-control::placeholder {
+  color: var(--adm-text-muted);
+}
+
+.admin-scope .form-control:focus,
+.admin-scope .form-group input:focus,
+.admin-scope .form-group select:focus,
+.admin-scope .form-group textarea:focus {
+  outline: none;
+  border-color: var(--adm-accent);
+  box-shadow: 0 0 0 3px var(--adm-accent-ring);
+}
+
+.admin-scope .form-group input.error,
+.admin-scope .form-group select.error,
+.admin-scope .form-group textarea.error,
+.admin-scope .form-group input.required,
+.admin-scope .form-group textarea.required {
+  border-color: var(--adm-danger);
+  background: var(--adm-danger-soft);
+}
+
+.admin-scope textarea.form-control,
+.admin-scope .form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.admin-scope select.form-control,
+.admin-scope .form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+
+.admin-scope .text-danger,
+.admin-scope .error-message {
+  color: var(--adm-danger);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.admin-scope .invalid-feedback {
+  display: none;
+  color: var(--adm-danger);
+  font-size: 0.74rem;
+}
+
+.admin-scope .was-validated .form-control:invalid,
+.admin-scope .needs-validation .form-control:invalid {
+  border-color: var(--adm-danger);
+}
+
+/* ---- Multiselect ---- */
+
+.multiselect-dropdown {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-family: inherit;
+  font-size: 0.87rem;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.dropdown-btn:hover {
+  border-color: var(--adm-accent);
+}
+
+.dropdown-btn.required {
+  border-color: var(--adm-danger);
+  background: var(--adm-danger-soft);
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--adm-text-muted);
+  font-size: 0.75rem;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  box-shadow: var(--adm-shadow-md);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--adm-radius-sm);
+  font-size: 0.85rem;
+  color: var(--adm-text);
+  cursor: pointer;
+  transition: background var(--adm-transition);
+}
+
+.dropdown-item:hover {
+  background: var(--adm-surface-sunk);
+}
+
+.dropdown-item input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--adm-accent);
+}
+
+/* Colour dot shown next to each colour option. */
+.addproduct-color-sample {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+}
+
+/* ---- Features list ---- */
+
+.feature-input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.feature-input input {
+  flex: 1;
+}
+
+.luxury-btn {
+  padding: 9px 16px;
+  min-height: 38px;
+  border: 1px solid var(--adm-accent);
+  border-radius: var(--adm-radius);
+  background: var(--adm-accent);
+  color: var(--adm-text-invert);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.luxury-btn:hover {
+  background: var(--adm-accent-hover);
+  border-color: var(--adm-accent-hover);
+}
+
+.feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 11px;
+  border: 1px solid var(--adm-line);
+  border-radius: 999px;
+  background: var(--adm-surface-sunk);
+  font-size: 0.82rem;
+  color: var(--adm-text);
+}
+
+.feature-item-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--adm-text-muted);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.feature-item-remove:hover {
+  background: var(--adm-danger-soft);
+  color: var(--adm-danger);
+}
+
+/* ---- Image upload ---- */
+
+.image-upload-area {
+  display: block;
+  padding: 18px 16px;
+  border: 2px dashed var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface-alt);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.image-upload-area:hover {
+  border-color: var(--adm-accent);
+  background: var(--adm-accent-soft);
+}
+
+.image-upload-area label {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.image-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.image-upload-placeholder input[type="file"] {
+  display: block;
+  width: 100%;
+  height: 0.01px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload-icon {
+  font-size: 1.8rem;
+  color: var(--adm-text-muted);
+}
+
+.image-upload-placeholder p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--adm-text);
+  letter-spacing: 0.02em;
+}
+
+.image-upload-placeholder span {
+  font-size: 0.78rem;
+  color: var(--adm-text-secondary);
+}
+
+.image-preview-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.image-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius);
+  overflow: hidden;
+  background: var(--adm-surface-sunk);
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-product-image-remove-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(30, 27, 25, 0.72);
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.admin-product-image-remove-btn:hover {
+  background: var(--adm-danger);
+  border-color: var(--adm-danger);
+}
+
+/* ---- Per-colour photo blocks ----
+   Shared with the edit dialog; see admin-theme.css section 13. */
+
+/* ---- Actions ---- */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cancel-product-btn,
+.save-product-btn {
+  padding: 10px 20px;
+  min-height: 40px;
+  border-radius: var(--adm-radius);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.cancel-product-btn {
+  border: 1px solid var(--adm-line-strong);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+}
+
+.cancel-product-btn:hover:not(:disabled) {
+  background: var(--adm-surface-sunk);
+  border-color: var(--adm-accent);
+}
+
+.save-product-btn {
+  border: 1px solid var(--adm-accent);
+  background: var(--adm-accent);
+  color: var(--adm-text-invert);
+}
+
+.save-product-btn:hover:not(:disabled) {
+  background: var(--adm-accent-hover);
+  border-color: var(--adm-accent-hover);
+}
+
+.save-product-btn:disabled,
+.cancel-product-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .form-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .cancel-product-btn,
+  .save-product-btn {
+    width: 100%;
+  }
+
+  .form-section-header {
+    align-items: flex-start;
+  }
+
+  .add-variant-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .image-preview-container,
+  .color-image-preview-container {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}

@@ -1,0 +1,235 @@
+/* Clothography Admin Dashboard — stat tiles and recent-activity cards.
+   Base surfaces, badges and buttons come from ../admin-theme.css. */
+
+.admin-dashboard {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Inline links inside page subtitles (e.g. the low-stock shortcut). */
+.adm-link {
+  color: var(--adm-accent-strong);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: var(--adm-transition);
+}
+
+.adm-link:hover {
+  color: var(--adm-accent-hover);
+}
+
+/* ---- Stat tiles ---- */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow-sm);
+  transition: var(--adm-transition);
+}
+
+.stat-card:hover {
+  border-color: var(--adm-line-strong);
+  box-shadow: var(--adm-shadow-md);
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--adm-radius);
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent-strong);
+  font-size: 1.15rem;
+}
+
+.stat-info {
+  min-width: 0;
+}
+
+.stat-title {
+  margin: 0 0 2px;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--adm-text-secondary);
+}
+
+.stat-value {
+  margin: 0;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--adm-text);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-line);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow-sm);
+  overflow: hidden;
+}
+
+.dashboard-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--adm-line);
+  background: var(--adm-surface-alt);
+}
+
+.dashboard-card-header h3 {
+  margin: 0;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.dashboard-card-content {
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 460px;
+}
+
+.dashboard-table th {
+  padding: 10px 16px;
+  background: var(--adm-surface-sunk);
+  color: var(--adm-text-secondary);
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--adm-line);
+}
+
+.dashboard-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--adm-line);
+  color: var(--adm-text);
+  vertical-align: middle;
+}
+
+.dashboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+  background: var(--adm-surface-alt);
+}
+
+.dashboard-table .num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.customer-name {
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.customer-email {
+  font-size: 0.76rem;
+  color: var(--adm-text-secondary);
+  word-break: break-all;
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.order-status .status-icon {
+  font-size: 0.9rem;
+}
+
+.order-status .status-icon.placed { color: var(--adm-text-secondary); }
+.order-status .status-icon.processing { color: var(--adm-warning); }
+.order-status .status-icon.shipped { color: var(--adm-info); }
+.order-status .status-icon.delivered { color: var(--adm-success); }
+.order-status .status-icon.cancelled { color: var(--adm-danger); }
+
+.status-text {
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.status-text.placed { color: var(--adm-text-secondary); }
+.status-text.processing { color: var(--adm-warning); }
+.status-text.shipped { color: var(--adm-info); }
+.status-text.delivered { color: var(--adm-success); }
+.status-text.cancelled { color: var(--adm-danger); }
+
+@media (max-width: 1080px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-card {
+    padding: 14px 16px;
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+}

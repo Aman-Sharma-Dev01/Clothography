@@ -1,0 +1,76 @@
+/* Clothography Category Nav */
+.luxury-category-nav {
+  width: 100%;
+  background: var(--color-bg, #FAF9F6);
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  font-family: var(--font-geometric, 'Montserrat', sans-serif);
+}
+
+.luxury-category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.luxury-category-inner {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+  min-height: 54px;
+}
+
+.luxury-category-tab {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6B6B6B);
+  text-decoration: none;
+  padding: 16px 0;
+  position: relative;
+  transition: color 0.2s ease;
+  display: inline-block;
+}
+
+.luxury-category-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-text, #1A1A1A);
+  transition: width 0.25s ease;
+}
+
+.luxury-category-tab:hover {
+  color: var(--color-text, #1A1A1A);
+}
+
+.luxury-category-tab:hover::after,
+.luxury-category-tab.active::after {
+  width: 100%;
+}
+
+.luxury-category-tab.active {
+  color: var(--color-text, #1A1A1A);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .luxury-category-inner {
+    padding: 0 20px;
+    gap: 20px;
+  }
+  
+  .luxury-category-tab {
+    font-size: 0.74rem;
+    padding: 14px 0;
+  }
+}

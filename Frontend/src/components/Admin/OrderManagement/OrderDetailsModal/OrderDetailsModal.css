@@ -1,0 +1,223 @@
+/* Clothography — order details dialog.
+   Shell and badges come from ../../admin-theme.css (adm-modal-*, adm-badge).
+   Only the summary rows, item table and status switcher live here. */
+
+.order-details-modal {
+  max-width: 900px;
+}
+
+.order-details-section {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--adm-line);
+}
+
+.order-details-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.order-details-section:first-child {
+  padding-top: 0;
+}
+
+.order-details-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--adm-text-secondary);
+}
+
+/* Label/value pairs. The label column keeps long addresses aligned without
+   needing a definition list, and wraps to full width on narrow screens. */
+.admin-customer-details,
+.admin-address-details,
+.admin-order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-customer-details p,
+.admin-address-details p,
+.admin-order-summary p {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--adm-text);
+}
+
+.order-detail-key {
+  flex: 0 0 140px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--adm-text-muted);
+}
+
+.admin-customer-details p > :last-child,
+.admin-address-details p > :last-child,
+.admin-order-summary p > :last-child {
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* ---- Item table ---- */
+
+.order-details-section.scroll {
+  overflow-x: auto;
+}
+
+.order-items-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.order-items-table th {
+  padding: 9px 12px;
+  background: var(--adm-surface-sunk);
+  border-bottom: 1px solid var(--adm-line);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--adm-text-secondary);
+}
+
+.order-items-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--adm-line);
+  color: var(--adm-text);
+  vertical-align: middle;
+}
+
+.order-items-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.order-items-table tfoot td {
+  padding: 9px 12px;
+  font-weight: 600;
+  color: var(--adm-text-secondary);
+}
+
+.order-items-table tfoot .num {
+  text-align: right;
+}
+
+.order-items-table .order-total-row td {
+  border-top: 1px solid var(--adm-line-strong);
+  font-family: var(--font-geometric, "Outfit", sans-serif);
+  font-size: 0.95rem;
+  color: var(--adm-text);
+}
+
+.order-item-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.order-item-color-circle {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 50%;
+}
+
+/* ---- Status switcher ---- */
+
+.status-update-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-update-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 110px;
+  min-width: 100px;
+  padding: 11px 12px;
+  border: 1px solid var(--adm-line-strong);
+  border-radius: var(--adm-radius);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--adm-transition);
+}
+
+.status-update-btn svg {
+  font-size: 1.05rem;
+  color: var(--adm-text-secondary);
+  transition: var(--adm-transition);
+}
+
+.status-update-btn:hover {
+  border-color: var(--adm-accent);
+  background: var(--adm-surface-sunk);
+}
+
+.status-update-btn:hover svg {
+  color: var(--adm-accent-strong);
+}
+
+.status-update-btn.active {
+  border-color: var(--adm-accent-strong);
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent-strong);
+  font-weight: 600;
+}
+
+.status-update-btn.active svg {
+  color: var(--adm-accent-strong);
+}
+
+.status-update-btn.active:last-child {
+  border-color: var(--adm-danger);
+  background: var(--adm-danger-soft);
+  color: var(--adm-danger);
+}
+
+.status-update-btn.active:last-child svg {
+  color: var(--adm-danger);
+}
+
+@media (max-width: 560px) {
+  .admin-customer-details p,
+  .admin-address-details p,
+  .admin-order-summary p {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .order-detail-key {
+    flex-basis: auto;
+  }
+
+  .status-update-btn {
+    flex-basis: calc(50% - 4px);
+    min-width: 0;
+  }
+}

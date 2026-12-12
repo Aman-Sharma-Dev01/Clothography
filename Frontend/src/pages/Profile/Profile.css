@@ -1,0 +1,436 @@
+/* Clothography Luxury Profile Styling */
+
+.profile-container {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  font-family: var(--font-sans, "Inter", sans-serif);
+  color: var(--color-text, #1a1a1a);
+  animation: fadeRevealUp 0.6s ease-out both;
+}
+
+.profile-title {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  font-weight: 500;
+  margin: 0 0 32px;
+}
+
+.profile-content {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------------------------- Sidebar ---------------------------- */
+.profile-sidebar {
+  background: var(--color-white, #ffffff);
+  border: 1px solid var(--color-border-light, #e8e4df);
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 24px;
+  gap: 16px;
+}
+
+.profile-image-container {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border-light, #e8e4df);
+}
+
+.profile-no-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #ffffff;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+
+.profile-name {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.profile-info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: var(--text-sm, 0.92rem);
+  color: var(--color-text-secondary, #6b6b6b);
+}
+
+.profile-info-icon {
+  color: var(--color-text-tertiary, #857a69);
+}
+
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid var(--color-border, #e8e4df);
+  color: var(--color-text, #1a1a1a);
+  font-size: var(--text-xs, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--duration-fast, 0.15s) var(--ease, ease-in-out);
+}
+
+.logout-btn:hover:not(:disabled) {
+  background: var(--color-black, #1a1714);
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-black, #1a1714);
+}
+
+.logout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------------------------- Main ---------------------------- */
+.profile-main {
+  background: var(--color-white, #ffffff);
+  border: 1px solid var(--color-border-light, #e8e4df);
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 36px);
+}
+
+.profile-section h2 {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  margin: 0 0 clamp(20px, 3vw, 28px);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.5vw, 24px);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 20px);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Without this, an absolutely-positioned child (the hidden file input)
+     can escape the flex/grid track and create a phantom column. */
+  position: relative;
+}
+
+.profile-section-label {
+  font-size: var(--text-xs, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6b6b6b);
+}
+
+.field-help {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--color-text-tertiary, #857a69);
+}
+
+.field-help.error {
+  color: var(--color-error, #d9534f);
+}
+
+.profile-field-readonly {
+  font-size: var(--text-sm, 0.92rem);
+  color: var(--color-text-secondary, #6b6b6b);
+  padding: 8px 0;
+}
+
+.floating-input {
+  position: relative;
+}
+
+.floating-input input {
+  width: 100%;
+  padding: 18px 16px 10px;
+  border: 1px solid var(--color-border, #e8e4df);
+  background: #fbfaf8;
+  font-size: var(--text-base, 1rem);
+  color: var(--color-text, #1a1a1a);
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--duration-fast, 0.15s) var(--ease, ease-in-out),
+    background-color var(--duration-fast, 0.15s) var(--ease, ease-in-out),
+    box-shadow var(--duration-fast, 0.15s) var(--ease, ease-in-out);
+}
+
+.floating-input input:focus {
+  border-color: var(--color-text, #1a1a1a);
+  background: var(--color-white, #ffffff);
+}
+
+.floating-input label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: var(--text-sm, 0.95rem);
+  color: var(--color-text-tertiary, #857a69);
+  transition: all var(--duration-fast, 0.15s) var(--ease, ease-out);
+}
+
+.floating-input.has-value label,
+.floating-input input:focus + label,
+.floating-input input:not(:placeholder-shown) + label {
+  top: 9px;
+  transform: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6b6b6b);
+}
+
+.floating-input.is-valid input {
+  border-color: color-mix(in srgb, var(--color-success, #5cb85c) 40%, var(--color-border, #e8e4df));
+}
+
+.floating-input.is-invalid input {
+  border-color: color-mix(in srgb, var(--color-error, #d9534f) 40%, var(--color-border, #e8e4df));
+}
+
+.valid-icon {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-success, #5cb85c);
+}
+
+/* ---------------------------- File upload ---------------------------- */
+.profile-picture-group {
+  padding-top: 4px;
+}
+
+.file-upload-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.file-upload-container {
+  position: relative;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--color-border, #e8e4df);
+  color: var(--color-text, #1a1a1a);
+  font-size: var(--text-xs, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--duration-fast, 0.15s) var(--ease, ease-in-out);
+}
+
+.file-upload-btn:hover:not(:disabled) {
+  background: var(--color-black, #1a1714);
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-black, #1a1714);
+}
+
+.file-name {
+  font-size: var(--text-sm, 0.92rem);
+  color: var(--color-text-secondary, #6b6b6b);
+}
+
+/* ---------------------------- Actions ---------------------------- */
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: clamp(8px, 2vw, 12px);
+}
+
+.edit-profile-btn,
+.save-profile-btn,
+.cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-size: var(--text-xs, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--duration-fast, 0.15s) var(--ease, ease-in-out);
+}
+
+.edit-profile-btn,
+.save-profile-btn {
+  background: var(--color-black, #1a1714);
+  color: var(--color-white, #ffffff);
+  border: 1px solid var(--color-black, #1a1714);
+}
+
+.edit-profile-btn:hover:not(:disabled),
+.save-profile-btn:hover:not(:disabled) {
+  background: var(--color-accent, #8a7862);
+  border-color: var(--color-accent, #8a7862);
+}
+
+.edit-profile-btn:disabled,
+.save-profile-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: transparent;
+  color: var(--color-text, #1a1a1a);
+  border: 1px solid var(--color-border, #e8e4df);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: var(--color-text, #1a1a1a);
+  color: var(--color-white, #ffffff);
+  border-color: var(--color-text, #1a1a1a);
+}
+
+.cancel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------------------------- Empty / Skeleton ---------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.orders-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.orders-skeleton-card {
+  height: 220px;
+  border: 1px solid var(--color-border-light, #e8e4df);
+  background: linear-gradient(
+    100deg,
+    var(--color-white, #ffffff) 30%,
+    var(--color-surface, #e8dfd1) 50%,
+    var(--color-white, #ffffff) 70%
+  );
+  background-size: 220% 100%;
+  animation: orders-shimmer 1.3s linear infinite;
+}
+
+@keyframes orders-shimmer {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orders-skeleton-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .profile-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-container {
+    padding: 28px 16px 56px;
+  }
+
+  .file-upload-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .logout-btn,
+  .edit-profile-btn,
+  .save-profile-btn,
+  .cancel-btn,
+  .file-upload-btn {
+    width: 100%;
+  }
+}

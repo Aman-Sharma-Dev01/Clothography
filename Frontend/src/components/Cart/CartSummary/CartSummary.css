@@ -1,0 +1,79 @@
+/* Clothography Luxury Cart Summary */
+.cart-summary {
+  background-color: var(--color-surface, #E8DFD1);
+  border: 1px solid var(--color-border-light, #D1C6B4);
+  padding: 32px 28px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cart-summary .summary-title {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text, #332D27);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border-light, #D1C6B4);
+}
+
+.cart-summary .summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary, #5C5346);
+}
+
+.cart-summary .summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-light, #D1C6B4);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text, #332D27);
+}
+
+.cart-summary .checkout-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--color-black, #1A1714);
+  color: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-black, #1A1714);
+  margin-top: 24px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.cart-summary .checkout-btn:hover:not(:disabled) {
+  background-color: var(--color-accent-hover, #6D5E4A);
+  border-color: var(--color-accent-hover, #6D5E4A);
+}
+
+.cart-summary .checkout-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cart-summary .payment-methods {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  color: var(--color-text-tertiary, #857A69);
+  font-size: 1.5rem;
+}

@@ -1,0 +1,67 @@
+/* Desktop Grid Toggle and Sort Controls */
+.grid-toggle-and-sort {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.view-toggle {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border, #E8E4DF);
+  background: #ffffff;
+}
+
+.view-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #888888;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.view-btn.active {
+  background: var(--color-text, #1A1A1A);
+  color: #ffffff;
+}
+
+.sort-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border, #E8E4DF);
+  background: #ffffff;
+  color: var(--color-text, #1A1A1A);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-toggle:hover {
+  border-color: var(--color-text, #1A1A1A);
+}
+
+.sort-icon {
+  font-size: 0.8rem;
+  color: #666666;
+}
+
+.sort-label {
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .sort-controls,
+  .view-toggle {
+    display: none;
+  }
+}

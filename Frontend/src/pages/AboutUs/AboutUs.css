@@ -1,0 +1,219 @@
+/* Clothography Luxury About Us */
+.luxury-about-page {
+  background-color: var(--color-bg, #FAF9F6);
+  color: var(--color-text, #1A1A1A);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+
+.about-editorial-hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 32px 70px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent, #8B7355);
+}
+
+.about-editorial-h1 {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.about-editorial-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary, #6B6B6B);
+  max-width: 700px;
+  margin-top: 8px;
+}
+
+/* Narrative Splits */
+.about-narrative-section {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.about-grid-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-grid-split.reverse {
+  direction: rtl;
+}
+
+.about-grid-split.reverse > * {
+  direction: ltr;
+}
+
+.about-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.about-sec-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent, #8B7355);
+}
+
+.about-sec-heading {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.about-body-text {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary, #6B6B6B);
+  margin: 0;
+}
+
+.about-values-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-values-list li {
+  font-size: 0.88rem;
+  color: var(--color-text, #1A1A1A);
+  position: relative;
+  padding-left: 20px;
+}
+
+.about-values-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent, #8B7355);
+}
+
+.about-image-col {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #f0ede8;
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-image-col:hover .about-image {
+  transform: scale(1.03);
+}
+
+/* Quote Banner */
+.about-quote-banner {
+  background-color: var(--color-bg-alt, #F5F0EB);
+  border-top: 1px solid var(--color-border, #E8E4DF);
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+  padding: 90px 32px;
+  text-align: center;
+}
+
+.about-quote-text {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-text, #1A1A1A);
+  max-width: 800px;
+  margin: 0 auto 16px;
+  line-height: 1.35;
+}
+
+.about-quote-attribution {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6B6B6B);
+}
+
+/* CTA */
+.about-cta-section {
+  text-align: center;
+  padding: 100px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.about-cta-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.about-cta-btn {
+  display: inline-flex;
+  padding: 16px 40px;
+  background: #111111;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.about-cta-btn:hover {
+  background: #2a2a2a;
+}
+
+@media (max-width: 850px) {
+  .about-grid-split,
+  .about-grid-split.reverse {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    direction: ltr;
+  }
+
+  .about-editorial-hero {
+    padding: 60px 20px 40px;
+  }
+
+  .about-narrative-section {
+    padding: 20px 20px 60px;
+    gap: 60px;
+  }
+}

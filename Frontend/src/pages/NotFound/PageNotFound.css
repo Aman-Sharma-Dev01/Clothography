@@ -1,0 +1,82 @@
+/* Clothography 404 Page */
+.luxury-notfound-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background-color: var(--color-bg, #FAF9F6);
+}
+
+.notfound-card {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.notfound-code {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 5rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-accent, #8B7355);
+}
+
+.notfound-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.notfound-text {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary, #6B6B6B);
+  margin: 0 0 16px 0;
+}
+
+.notfound-cta-cluster {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.notfound-btn-primary {
+  display: inline-flex;
+  padding: 14px 32px;
+  background: #111111;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.notfound-btn-primary:hover {
+  background: #2a2a2a;
+}
+
+.notfound-btn-secondary {
+  display: inline-flex;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--color-text, #1A1A1A);
+  border: 1px solid var(--color-border, #E8E4DF);
+  text-decoration: none;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.notfound-btn-secondary:hover {
+  border-color: #111111;
+}

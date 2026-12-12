@@ -1,0 +1,245 @@
+/* Clothography Luxury Contact Us */
+.luxury-contact-page {
+  background-color: var(--color-bg, #FAF9F6);
+  min-height: 85vh;
+  padding-bottom: 80px;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+}
+
+.contact-editorial-header {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 80px 32px 50px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent, #8B7355);
+}
+
+.contact-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 500;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.contact-subline {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0;
+}
+
+/* Main Grid */
+.contact-main-grid {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.concierge-info-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border, #E8E4DF);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.concierge-subheading {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.concierge-desc {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.concierge-touchpoints {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border, #E8E4DF);
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+}
+
+.touchpoint-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.touchpoint-icon {
+  font-size: 1.15rem;
+  color: var(--color-accent, #8B7355);
+  margin-top: 2px;
+}
+
+.touchpoint-row h6 {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 2px 0;
+}
+
+.touchpoint-row p {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  margin: 0;
+}
+
+.concierge-hours-box {
+  background: var(--color-bg-alt, #F5F0EB);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.concierge-hours-box h6 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text, #1A1A1A);
+  margin-bottom: 6px;
+}
+
+.concierge-hours-box p {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  margin: 0;
+}
+
+/* Form */
+.contact-form-pane {
+  background: #ffffff;
+  border: 1px solid var(--color-border, #E8E4DF);
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.concierge-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.form-double-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-unit label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6B6B6B);
+}
+
+.form-unit input,
+.form-unit textarea {
+  padding: 13px 16px;
+  border: 1px solid var(--color-border, #E8E4DF);
+  background: #fbfaf8;
+  font-size: 0.88rem;
+  color: var(--color-text, #1A1A1A);
+  outline: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.form-unit input:focus,
+.form-unit textarea:focus {
+  border-color: #111111;
+  background: #ffffff;
+}
+
+.contact-submit-btn {
+  padding: 16px 36px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+  align-self: flex-start;
+}
+
+.contact-submit-btn:hover {
+  background: #2a2a2a;
+}
+
+.contact-confirmation-msg {
+  padding: 14px 18px;
+  background: #F0FFF4;
+  border: 1px solid #C6F6D5;
+  color: var(--color-success, #2F855A);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .form-double-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-pane {
+    padding: 28px 20px;
+  }
+}
+
+.client-guide { max-width: 800px; margin: auto; padding: clamp(44px, 6vw, 88px) 24px; }
+.client-guide h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: .5rem 0 2rem; }
+.client-guide section { padding: 1.25rem 0; border-top: 1px solid var(--color-border); }
+.client-guide h2 { font-size: 1.45rem; }
+.client-guide p { line-height: 1.7; margin-bottom: 0; }
+.client-guide nav { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.25rem; }
+.client-guide nav a { color: inherit; text-decoration: underline; text-underline-offset: .25rem; }

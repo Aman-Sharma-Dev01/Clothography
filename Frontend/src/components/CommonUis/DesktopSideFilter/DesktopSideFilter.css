@@ -1,0 +1,150 @@
+/* Clothography Desktop Filter Sidebar */
+.filter-sidebar {
+  width: 100%;
+  padding-right: 12px;
+}
+
+.filter-header {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+}
+
+.filter-header h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-count {
+  font-size: 0.72rem;
+  color: var(--color-accent, #8B7355);
+  font-weight: 600;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+  padding-bottom: 16px;
+}
+
+.filter-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 0;
+  user-select: none;
+}
+
+.filter-dropdown-header h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text, #1A1A1A);
+  margin: 0;
+}
+
+.filter-dropdown-icon {
+  color: #777;
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.filter-options-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.filter-options-container.open {
+  max-height: 380px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-top: 12px;
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary, #6B6B6B);
+  transition: color 0.15s ease;
+  user-select: none;
+}
+
+.filter-option:hover {
+  color: var(--color-text, #1A1A1A);
+}
+
+.filter-option input[type="checkbox"] {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-text);
+}
+.filter-dropdown-header {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.filter-dropdown-header svg { width: 12px; }
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  display: inline-block;
+}
+
+.filter-actions {
+  margin-top: 24px;
+}
+
+.clear-all-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--color-border, #E8E4DF);
+  color: var(--color-text, #1A1A1A);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-all-btn:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}

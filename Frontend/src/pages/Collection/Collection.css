@@ -1,0 +1,91 @@
+/* Clothography Collection Page Styling */
+.luxury-collection-page {
+  background-color: var(--color-bg, #FAF9F6);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.collection-main-wrap {
+  max-width: var(--max-width, 1400px);
+  margin: 0 auto;
+  padding: 40px 32px 0;
+}
+
+.collection-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--color-border, #E8E4DF);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.collection-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.collection-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent, #8B7355);
+}
+
+.collection-h1 {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 500;
+  color: var(--color-text, #1A1A1A);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.collection-count-badge {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #6B6B6B);
+}
+
+.collection-body-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.collection-sidebar-pane {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.collection-sidebar-pane::-webkit-scrollbar {
+  display: none;
+}
+
+.collection-grid-pane {
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .collection-main-wrap {
+    padding: 24px 20px 0;
+  }
+
+  .collection-body-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .collection-sidebar-pane {
+    display: none;
+  }
+}
