@@ -7,6 +7,7 @@ import otpModel from "../models/otpModel.js";
 import sendOtpEmail from "../utils/sendOtpEmail.js";
 import {
   sendBroadcastEmail,
+  getBroadcastConfiguration,
   getOrCreateAudience,
   addEmailToAudience,
 } from "../utils/resendBroadcast.js";
@@ -360,9 +361,26 @@ const resetPassword = async (req, res) => {
 
 const sendBroadcast = async (req, res) => {
   const { subject, html, text } = req.body;
+  const emailSubject = typeof subject === "string" ? subject.trim() : "";
+  const htmlContent = typeof html === "string" ? html : "";
+  const textContent = typeof text === "string" ? text : "";
 
-  if (!subject) {
-    return res.json({ success: false, message: "Subject is required." });
+  if (!emailSubject) {
+    return res.status(400).json({ success: false, message: "Subject is required." });
+  }
+  if (!htmlContent.trim() && !textContent.trim()) {
+    return res.status(400).json({
+      success: false,
+      message: "HTML or plain-text email content is required.",
+    });
+  }
+
+  const configuration = getBroadcastConfiguration();
+  if (!configuration.apiKeyConfigured || !configuration.senderConfigured) {
+    return res.status(503).json({
+      success: false,
+      message: "Broadcast email is not configured. Set a Resend API key and a sender address from a verified domain.",
+    });
   }
 
   try {
@@ -376,41 +394,57 @@ const sendBroadcast = async (req, res) => {
     }
 
     const result = await sendBroadcastEmail({
-      subject,
-      html: html || "",
-      text: text || "",
+      subject: emailSubject,
+      html: htmlContent,
+      text: textContent,
       audienceId: audienceResult.audienceId,
     });
 
     if (!result.success) {
-      return res.json({
+      return res.status(502).json({
         success: false,
-        message: "Failed to send broadcast email.",
+        message: result.error?.message || "Failed to send broadcast email.",
       });
     }
 
     res.json({ success: true, message: "Broadcast email sent.", data: result.data });
   } catch (error) {
     console.log(error);
-    res.json({ success: false, message: "Error while sending broadcast." });
+    res.status(502).json({ success: false, message: "Error while sending broadcast." });
   }
 };
 
 const getAudience = async (req, res) => {
+  const configuration = getBroadcastConfiguration();
+  if (!configuration.apiKeyConfigured || !configuration.senderConfigured) {
+    return res.json({
+      success: true,
+      configured: false,
+      apiKeyConfigured: configuration.apiKeyConfigured,
+      senderConfigured: configuration.senderConfigured,
+    });
+  }
+
   try {
     const audienceResult = await getOrCreateAudience("Clothography Customers");
 
     if (!audienceResult.success) {
-      return res.json({
+      return res.status(503).json({
         success: false,
-        message: "Failed to get audience.",
+        message: "Resend could not load the broadcast audience. Check the API key and try again.",
       });
     }
 
-    res.json({ success: true, audienceId: audienceResult.audienceId });
+    res.json({
+      success: true,
+      configured: true,
+      apiKeyConfigured: configuration.apiKeyConfigured,
+      senderConfigured: configuration.senderConfigured,
+      audienceId: audienceResult.audienceId,
+    });
   } catch (error) {
     console.log(error);
-    res.json({ success: false, message: "Error while getting audience." });
+    res.status(503).json({ success: false, message: "Error while getting audience." });
   }
 };
 

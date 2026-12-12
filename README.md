@@ -175,6 +175,7 @@ npm install
 ```bash
 VITE_GOOGLE_CLIENT_ID=Your Google OAuth Client ID
 VITE_RAZORPAY_KEY_ID=Your Razorpay Key ID (Test)
+VITE_SERVER_URL=Your Backend URL
 ```
 
 5. Start development server
@@ -224,7 +225,14 @@ TELEGRAM_CHAT_ID=Your Telegram Chat ID
 
 EMAIL=Your Email
 EMAIL_PASSWORD=Your Email App Password
+
+RESEND_API_KEY=Your Resend API Key
+RESEND_FROM_EMAIL=Your sender address on a verified Resend domain
 ```
+
+Promotion broadcasts are sent through Resend. Configure both backend Resend
+variables and verify the sender's domain in Resend before using the admin
+broadcast page. The Resend test sender is not supported for customer broadcasts.
 
 4. Uncomment the development CORS configuration and comment out the production one in `server.js`.
 

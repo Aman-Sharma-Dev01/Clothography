@@ -1,15 +1,45 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const TEST_SENDER = "onboarding@resend.dev";
+let resendClient;
+let resendClientKey;
+
+const getResendClient = () => {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) throw new Error("Resend API key is not configured.");
+  if (resendClientKey !== apiKey) {
+    resendClient = new Resend(apiKey);
+    resendClientKey = apiKey;
+  }
+  return resendClient;
+};
+
+export const getBroadcastConfiguration = (env = process.env) => {
+  const fromEmail = env.RESEND_FROM_EMAIL?.trim() || "";
+  const apiKeyConfigured = Boolean(env.RESEND_API_KEY?.trim());
+  const senderConfigured =
+    Boolean(fromEmail) && fromEmail.toLowerCase() !== TEST_SENDER;
+
+  return { apiKeyConfigured, senderConfigured };
+};
 
 export const sendBroadcastEmail = async ({ subject, html, text, audienceId }) => {
   try {
-    const { data, error } = await resend.broadcasts.create({
-      audience_id: audienceId,
+    const { apiKeyConfigured, senderConfigured } = getBroadcastConfiguration();
+    if (!apiKeyConfigured || !senderConfigured) {
+      return {
+        success: false,
+        error: new Error("Broadcast email configuration is incomplete."),
+      };
+    }
+
+    const { data, error } = await getResendClient().broadcasts.create({
+      audienceId,
       subject,
       html,
       text,
-      from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+      from: process.env.RESEND_FROM_EMAIL,
+      send: true,
     });
 
     if (error) {
@@ -26,7 +56,7 @@ export const sendBroadcastEmail = async ({ subject, html, text, audienceId }) =>
 
 export const sendSingleEmail = async ({ to, subject, html, text }) => {
   try {
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await getResendClient().emails.send({
       from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
       to,
       subject,
@@ -48,6 +78,14 @@ export const sendSingleEmail = async ({ to, subject, html, text }) => {
 
 export const getOrCreateAudience = async (name = "Clothography Customers") => {
   try {
+    if (!process.env.RESEND_API_KEY?.trim()) {
+      return {
+        success: false,
+        error: new Error("Resend API key is not configured."),
+      };
+    }
+
+    const resend = getResendClient();
     const { data: audiences, error: listError } = await resend.audiences.list();
 
     if (listError) {
@@ -55,7 +93,7 @@ export const getOrCreateAudience = async (name = "Clothography Customers") => {
       return { success: false, error: listError };
     }
 
-    const existing = audiences?.find((a) => a.name === name);
+    const existing = audiences?.data?.find((a) => a.name === name);
     if (existing) {
       return { success: true, audienceId: existing.id };
     }
@@ -78,9 +116,9 @@ export const getOrCreateAudience = async (name = "Clothography Customers") => {
 
 export const addEmailToAudience = async ({ email, audienceId }) => {
   try {
-    const { data, error } = await resend.contacts.create({
+    const { data, error } = await getResendClient().contacts.create({
       email,
-      audience_id: audienceId,
+      audienceId,
     });
 
     if (error) {
